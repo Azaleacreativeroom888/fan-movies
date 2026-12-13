@@ -264,10 +264,12 @@
     flex-direction: column;
     gap: 2px;
     margin-bottom: 40px;
+    counter-reset: review 10;   /* トップ10の続きで11から数える */
   }
   .review-item {
     padding: 14px 6px;
     border-bottom: 1px solid #2c2626;
+    counter-increment: review;
   }
   .review-title {
     font-size: 0.88rem;
@@ -277,6 +279,13 @@
     gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 4px;
+  }
+  .review-title::before {
+    content: counter(review);
+    min-width: 2em;
+    font-size: 0.75rem;
+    color: var(--film-gold);
+    letter-spacing: 0.05em;
   }
   .review-text {
     font-size: 0.8rem;
@@ -346,17 +355,6 @@
     letter-spacing: 0.1em;
   }
 
-  .top-rank {
-  counter-reset: rank;        /* ← 追加 */
-  /* 既存の内容はそのまま */
-}
-.rank-card {
-  counter-increment: rank;    /* ← 追加 */
-  /* 既存の内容はそのまま */
-}
-
-  .rank-badge:empty::before { content: counter(rank); }
-
   @media (max-width: 600px) {
     header h1 { font-size: 1.9rem; }
     nav a { padding: 14px 14px; font-size: 0.75rem; }
@@ -403,7 +401,7 @@
       <div class="rank-badge top1">1</div>
       <div class="rank-card-body">
         <div class="rank-title">グッドウィルハンティング</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">物語も配役も脚本も最高な映画。最後が綺麗に伏線回収されて、グッとくるんだよね。何度観ても味がする。</div>
       </div>
     </div>
 
@@ -411,7 +409,7 @@
       <div class="rank-badge">2</div>
       <div class="rank-card-body">
         <div class="rank-title">スターウォーズシリーズ</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">大人も子供も楽しめるSF映画。</div>
       </div>
     </div>
 
@@ -419,7 +417,7 @@
       <div class="rank-badge">3</div>
       <div class="rank-card-body">
         <div class="rank-title">レインマン</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">まるで少年漫画のようなバディものの冒険物語。</div>
       </div>
     </div>
 
@@ -428,7 +426,7 @@
       <div class="rank-badge">4</div>
       <div class="rank-card-body">
         <div class="rank-title">スラムドックミリオネア</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">何度も観てるし、毎回面白い。インドの歴史もなんとなく学べる良い映画。最後ダンスするのもインド映画らしくて面白い。</div>
       </div>
     </div>
 
@@ -436,7 +434,7 @@
       <div class="rank-badge">5</div>
       <div class="rank-card-body">
         <div class="rank-title">レミゼラブル</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">挿入歌が最高。</div>
       </div>
     </div>
 
@@ -444,7 +442,7 @@
       <div class="rank-badge">6</div>
       <div class="rank-card-body">
         <div class="rank-title">パイレーツオブカリビアン</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">大人や子供楽しめる冒険映画。大人になってからも子供のような気持ちで観ることができる。</div>
       </div>
     </div>
 
@@ -452,7 +450,7 @@
       <div class="rank-badge">7</div>
       <div class="rank-card-body">
         <div class="rank-title">ライフイズビューティフル</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">なんとなく"あの時代"なのかなという雰囲気が前半にあって、後半に一気に絶望に変わる。</div>
       </div>
     </div>
 
@@ -460,7 +458,9 @@
       <div class="rank-badge">8</div>
       <div class="rank-card-body">
         <div class="rank-title">晩春</div>
-        <div class="rank-text">（感想を入れる）</div>
+        <div class="rank-text">なんか……これを親子の恋愛だと思ってしまうのは現代病なんだと気が付いてしまった。現代はいろんな恋愛ものに溢れすぎてる。
+          このくらい純粋な親子愛があってもいいでないだろうか。美しい映画だった。この映画みたいな思い合う親子ってもう現代にはない気がする。
+          普通の日常風景を切り取っただけの映画なのに、ここまで感動できるのはすごい。</div>
       </div>
     </div>
 
@@ -490,17 +490,17 @@
 
     <div class="review-item">
       <div class="review-title">最強のふたり</div>
-      <div class="review-text">（感想を入れる）</div>
+      <div class="review-text">老人を介護してる黒人の男と、新しい介護士を雇っては解雇している老人の男の友情物語。やっぱ最強だわ、この二人。</div>
     </div>
 
     <div class="review-item">
       <div class="review-title">シックスセンス</div>
-      <div class="review-text">（感想を入れる）</div>
+      <div class="review-text">誰もが知る最後のどんでん返し。</div>
     </div>
 
     <div class="review-item">
       <div class="review-title">トイストーリー３</div>
-      <div class="review-text">（感想を入れる）</div>
+      <div class="review-text">まじで面白い。ちょっと闇な部分があって、バズライトイヤーが活躍してて良かった。</div>
     </div>
 
     <div class="review-item">
@@ -510,7 +510,7 @@
 
     <div class="review-item">
       <div class="review-title">グリーンブック</div>
-      <div class="review-text">（感想を入れる）</div>
+      <div class="review-text">金持ちの音楽家の黒人の男と、黒人に偏見がある南部の男のバディもの。違う世界に生きてる人同士の友情って最高。</div>
     </div>
 
     <div class="review-item">
