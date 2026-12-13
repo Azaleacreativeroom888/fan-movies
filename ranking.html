@@ -346,6 +346,17 @@
     letter-spacing: 0.1em;
   }
 
+  .top-rank {
+  counter-reset: rank;        /* ← 追加 */
+  /* 既存の内容はそのまま */
+}
+.rank-card {
+  counter-increment: rank;    /* ← 追加 */
+  /* 既存の内容はそのまま */
+}
+
+  .rank-badge:empty::before { content: counter(rank); }
+
   @media (max-width: 600px) {
     header h1 { font-size: 1.9rem; }
     nav a { padding: 14px 14px; font-size: 0.75rem; }
